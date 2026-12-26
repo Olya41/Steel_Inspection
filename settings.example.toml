@@ -1,0 +1,41 @@
+# AKIP-4129 capture settings
+# Copy this file to settings.toml and run barkhausen-record from that directory.
+# Use --config PATH to load a different file. Command-line overrides take precedence.
+# The values below are experiment settings. The instrument chooses the sample rate.
+
+[akip4129]
+
+# Requested recording length per frame, in seconds. Use a decimal point for
+# fractions (e.g. 0.1). The script chooses a time base that fits the request
+# and saves the corresponding portion of the frame. Override with a positional
+# argument, e.g. barkhausen-record 2.5 --csv-only.
+seconds = 10
+
+# Memory depth per channel with CH1 and CH2 enabled. Choose "100k", "1M",
+# or "10M" for 100,000, 1,000,000, or 10,000,000 points per channel.
+# With one enabled channel the single-frame recorder requests twice that depth.
+# At a fixed time base, a deeper frame can allow a higher sample rate. The
+# recorder prints the actual rate from the waveform data. Override with --depth.
+depth = "1M"
+
+# Timeout for each USBTMC operation, in milliseconds (5000 ms = 5 s).
+usb_timeout_ms = 5000
+
+# Linux USBTMC device path. Leave commented for automatic detection, or use
+# --device with barkhausen-record to choose a device for one capture.
+# device = "/dev/usbtmc0"
+
+# Distance-series settings used by barkhausen-distance-record.
+# N_times is the number of frames stored together in one CSV.
+N_times = 5
+# Minimum pause after a frame has been read, in seconds. Use 0 for no extra pause.
+delta_t = 1
+
+# Paths below are relative to the directory containing this TOML file.
+# CSV output for barkhausen-record. Override with --output-dir. The water and
+# distance commands use their own data directories.
+output_dir = "data/captures"
+
+# Output directory for barkhausen-record waveform PNGs showing three periods
+# and half a period of CH1. Use --csv-only to record without producing these plots.
+plot_dir = "results/waveforms"

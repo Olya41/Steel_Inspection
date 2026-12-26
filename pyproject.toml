@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "barkhausen-probe"
+version = "0.1.0"
+description = "AKIP-4129 waveform capture and detecting-coil signal analysis"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "matplotlib>=3.6",
+]
+
+[project.scripts]
+barkhausen-record = "barkhausen.acquisition.akip4129:main"
+barkhausen-pulses = "barkhausen.analysis.pulse_distributions:main"
+barkhausen-excitation = "barkhausen.analysis.excitation:main"
+barkhausen-rms-psd = "barkhausen.analysis.rms_psd:main"
+barkhausen-compare-filters = "barkhausen.analysis.filter_comparison:main"
+barkhausen-water-record = "barkhausen.experiments.water.capture:main"
+barkhausen-water-distributions = "barkhausen.experiments.water.distributions:main"
+barkhausen-water-heatmap = "barkhausen.experiments.water.heatmap:main"
+barkhausen-distance-record = "barkhausen.experiments.distance.capture:main"
+barkhausen-distance-amplitude = "barkhausen.experiments.distance.amplitude:main"
+barkhausen-distance-rms = "barkhausen.experiments.distance.rms:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["barkhausen", "barkhausen.*"]
